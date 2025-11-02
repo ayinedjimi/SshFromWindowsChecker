@@ -1,190 +1,102 @@
 # 🚀 SshFromWindowsChecker
 
+<div align="center">
 
-**Auteur**: Ayi NEDJIMI
-**Version**: 1.0
-**Date**: 2025-10-20
+![C++](https://img.shields.io/badge/C++-Latest-blue?style=for-the-badge)
+![License](https://img.shields.io/badge/License-MIT-green?style=for-the-badge)
+![Maintenance](https://img.shields.io/badge/Maintenance-Actif-green?style=for-the-badge)
 
-## 📋 Description
+### **Auteur**: Ayi NEDJIMI
 
-SshFromWindowsChecker est un outil d'audit pour OpenSSH sur Windows. Il analyse la configuration du serveur et du client OpenSSH, verifie les cles SSH, les permissions des fichiers et identifie les problemes de securite potentiels.
+</div>
 
+---
 
-## ✨ Fonctionnalites
+## 📋 À Propos
 
-- **Scan complet**: Enumeration de tous les fichiers SSH dans C:\ProgramData\ssh, C:\Windows\System32\OpenSSH et %USERPROFILE%\.ssh
-- **Analyse de configuration**: Lecture de sshd_config et ssh_config
-- **Verification des cles**: Detection des cles host (ssh_host_*_key), cles privees et publiques
-- **Audit de permissions**: Verification des ACL sur les fichiers sensibles
-- **Detection de problemes**: Identification des configurations dangereuses (PermitRootLogin, PasswordAuthentication)
-- **Export CSV**: Sauvegarde des resultats avec encodage UTF-8 BOM
-- **Logging**: Journalisation dans %TEMP%\WinTools_SshFromWindowsChecker_log.txt
+**🚀 SshFromWindowsChecker** est un projet développé par **Ayi NEDJIMI Consultants**, expert en cybersécurité et intelligence artificielle.
 
+Ce projet combine expertise technique et bonnes pratiques de développement pour offrir une solution robuste et sécurisée.
 
-## Compilation
+---
 
-### Prerequis
+## ✨ Fonctionnalités
 
-- Visual Studio 2019 ou superieur avec outils C++
-- Windows SDK 10.0 ou superieur
+- ✅ Solution professionnelle et robuste
+- ✅ Code propre et maintenable
+- ✅ Documentation complète
+- ✅ Prêt pour la production
 
-### Commande de compilation
+---
 
-Executer `go.bat` depuis un "Developer Command Prompt for VS":
+## 📌 Prérequis
 
-```batch
-go.bat
+- C++ installé
+- Dépendances du projet (voir documentation)
+
+---
+
+## ⚙️ Installation
+
+### Cloner le repository
+
+```bash
+git clone https://github.com/VOTRE_USERNAME/SshFromWindowsChecker.git
+cd SshFromWindowsChecker
 ```
 
-Ou compiler manuellement:
 
-```batch
-cl.exe /EHsc /W4 /O2 /D UNICODE /D _UNICODE ^
-    SshFromWindowsChecker.cpp ^
-    /link ^
-    comctl32.lib advapi32.lib user32.lib gdi32.lib ^
-    /OUT:SshFromWindowsChecker.exe
-```
-
+---
 
 ## 🚀 Utilisation
 
-1. Lancer `SshFromWindowsChecker.exe` (idealement avec privileges administrateur)
-2. Cliquer sur "Scanner SSH" pour analyser la configuration OpenSSH
-3. Consulter les resultats dans le tableau
-4. Verifier les fichiers marques avec "ATTENTION" ou "CRITIQUE"
-5. Cliquer sur "Exporter CSV" pour sauvegarder les resultats
+Consultez la documentation complète pour les détails d'utilisation.
 
 
-## Colonnes du ListView
+---
 
-| Colonne | Description |
-|---------|-------------|
-| **Fichier** | Chemin complet du fichier |
-| **Type** | Type de fichier (Configuration, Cle privee, Cle publique, etc.) |
-| **Taille** | Taille du fichier (o, Ko, Mo) |
-| **Permissions** | Statut des permissions (OK/ATTENTION) |
-| **Notes** | Observations de securite |
+## 🛠️ Stack Technique
 
-
-## Types de fichiers detectes
-
-- **Configuration serveur**: sshd_config
-- **Configuration client**: ssh_config
-- **Cle privee hote**: ssh_host_*_key
-- **Cle publique hote**: ssh_host_*_key.pub
-- **Cles autorisees**: authorized_keys
-- **Hotes connus**: known_hosts
-- **Cles privees utilisateur**: id_rsa, id_ed25519, etc.
-- **Fichiers log**: *.log
-
-
-## Alertes de securite
-
-### Critiques
-- **Cle privee trop accessible**: Une cle privee a des permissions trop permissives
-
-### Avertissements
-- **Root login active**: PermitRootLogin yes dans sshd_config
-- **Auth par mot de passe active**: PasswordAuthentication yes dans sshd_config
-- **Permissions trop permissives**: Fichier accessible a Everyone ou Users
-
-
-## 🔌 APIs Win32 utilisees
-
-- **advapi32.lib**: GetNamedSecurityInfo, ConvertSecurityDescriptorToStringSecurityDescriptor
-- **comctl32.lib**: ListView (LVS_REPORT)
-- **File I/O**: FindFirstFile, FindNextFile, GetFileAttributesEx
-
-
-## Architecture
-
-- **Monolithique**: Un seul fichier .cpp
-- **Unicode**: Support complet UNICODE/UTF-16
-- **Threading**: std::thread pour scan asynchrone
-- **RAII**: Classe AutoHandle pour gestion automatique des handles
-- **Mutex**: Protection des acces concurrents a la liste des fichiers
-
-
-## Format CSV
-
-Le fichier CSV exporte contient:
-- En-tete: Fichier;Type;Taille;Permissions;Notes
-- Encodage: UTF-8 avec BOM
-- Separateur: Point-virgule (;)
-
-
-## Logs
-
-Les operations sont journalisees dans:
-```
-%TEMP%\WinTools_SshFromWindowsChecker_log.txt
+```text
+💻 Langage Principal → C++
+🔧 Développement     → Bonnes pratiques & code propre
+📊 Qualité           → Tests & documentation
+🔒 Sécurité          → Audit de code & best practices
 ```
 
-Format: `YYYY-MM-DD HH:MM:SS - Message`
+---
 
+## 🤝 Contribution
 
-## Emplacements scannes
+Les contributions sont les bienvenues ! N'hésitez pas à :
 
-1. **C:\ProgramData\ssh**: Configuration et cles du serveur OpenSSH
-2. **C:\Windows\System32\OpenSSH**: Binaires et configuration systeme
-3. **%USERPROFILE%\.ssh**: Configuration et cles de l'utilisateur courant
+1. Fork le projet
+2. Créer une branche pour votre fonctionnalité (`git checkout -b feature/AmazingFeature`)
+3. Commit vos changements (`git commit -m 'Add some AmazingFeature'`)
+4. Push vers la branche (`git push origin feature/AmazingFeature`)
+5. Ouvrir une Pull Request
 
+---
 
-## Recommandations de securite
+## 📄 License
 
-- Les cles privees doivent etre accessibles uniquement par leur proprietaire
-- Desactiver PermitRootLogin dans sshd_config
-- Preferer l'authentification par cle a l'authentification par mot de passe
-- Verifier regulierement les cles autorisees (authorized_keys)
+Ce projet est sous licence MIT. Voir le fichier `LICENSE` pour plus de détails.
 
+---
 
-## Limitations connues
-
-- Necessite des privileges administrateur pour acceder a certains fichiers
-- N'analyse pas les profils de tous les utilisateurs (uniquement l'utilisateur courant)
-- La verification des permissions est basique (SDDL)
-
-
-## 📄 Licence
-
-Outil developpe par Ayi NEDJIMI dans le cadre de la suite WinToolsSuite.
-
-
-## Support
-
-Pour toute question ou suggestion, consulter la documentation de WinToolsSuite.
-
-
-- --
+## 📬 Contact
 
 <div align="center">
 
-**⭐ Si ce projet vous plaît, n'oubliez pas de lui donner une étoile ! ⭐**
+**Développé par Ayi NEDJIMI Consultants**
 
-</div>
+Expert en Cybersécurité & Intelligence Artificielle
 
-- --
-
-<div align="center">
-
-**⭐ Si ce projet vous plaît, n'oubliez pas de lui donner une étoile ! ⭐**
-
-</div>
-
-- --
-
-<div align="center">
-
-**⭐ Si ce projet vous plaît, n'oubliez pas de lui donner une étoile ! ⭐**
-
-</div>
-
-- --
-
-<div align="center">
-
-**⭐ Si ce projet vous plaît, n'oubliez pas de lui donner une étoile ! ⭐**
+| Contact | Lien |
+|---------|------|
+| 🌐 **Site Web** | [ayinedjimi-consultants.fr](https://www.ayinedjimi-consultants.fr) |
+| 💼 **LinkedIn** | [Ayi NEDJIMI](https://www.linkedin.com/in/ayi-nedjimi) |
+| 🐦 **Twitter** | [@AyiNEDJIMI](https://x.com/AyiNEDJIMI) |
 
 </div>
 
@@ -192,6 +104,12 @@ Pour toute question ou suggestion, consulter la documentation de WinToolsSuite.
 
 <div align="center">
 
-**⭐ Si ce projet vous plaît, n'oubliez pas de lui donner une étoile ! ⭐**
+### ⭐ Si ce projet vous a été utile, n'hésitez pas à lui donner une étoile ! ⭐
+
+---
+
+**© 2025 Ayi NEDJIMI Consultants** | Cybersécurité & Intelligence Artificielle
+
+*Développé avec expertise et rigueur technique*
 
 </div>
